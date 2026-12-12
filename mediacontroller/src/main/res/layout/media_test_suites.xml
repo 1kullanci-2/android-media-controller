@@ -26,7 +26,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/test_suite_options_header"
+        android:padding="@dimen/margin_small"
         style="@style/Header" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/margin_small"
+        android:paddingEnd="@dimen/margin_small"
+        android:text="Birden fazla testi art arda çalıştırın. Çalıştırma sayısını belirleyin; testleri yapılandırıp sonuçları aşağıdan inceleyin."
+        android:textSize="13sp"
+        android:textColor="@color/text_light"/>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -39,6 +49,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/test_suite_iter_header"
+            android:gravity="center_vertical"
             style="@style/SubHeader"/>
 
         <EditText
