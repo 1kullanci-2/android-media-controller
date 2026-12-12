@@ -125,8 +125,10 @@ public class MediaAppListAdapter extends RecyclerView.Adapter<ViewHolder> {
                             appDetails.appName));
             holder.appNameView.setText(appDetails.appName);
             holder.appPackageView.setText(appDetails.packageName);
+            holder.appStatusView.setText(appDetails.sessionToken != null
+                    ? R.string.app_status_active : R.string.app_status_library);
 
-            holder.controlButton.setOnClickListener(view ->
+            holder.itemView.setOnClickListener(view ->
                     appSelectedListener.onMediaAppClicked(appDetails, false));
             holder.testButton.setOnClickListener(view ->
                     appSelectedListener.onMediaAppClicked(appDetails, true));
@@ -136,7 +138,7 @@ public class MediaAppListAdapter extends RecyclerView.Adapter<ViewHolder> {
             private final ImageView appIconView;
             private final TextView appNameView;
             private final TextView appPackageView;
-            private final Button controlButton;
+            private final TextView appStatusView;
             private final Button testButton;
 
             private ViewHolder(View itemView) {
@@ -144,7 +146,7 @@ public class MediaAppListAdapter extends RecyclerView.Adapter<ViewHolder> {
                 appIconView = itemView.findViewById(R.id.app_icon);
                 appNameView = itemView.findViewById(R.id.app_name);
                 appPackageView = itemView.findViewById(R.id.package_name);
-                controlButton = itemView.findViewById(R.id.app_control);
+                appStatusView = itemView.findViewById(R.id.app_status);
                 testButton = itemView.findViewById(R.id.app_test);
             }
         }
