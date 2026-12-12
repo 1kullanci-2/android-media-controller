@@ -11,4 +11,9 @@
 <string name="rating_thumb_up">Beğen</string><string name="rating_thumb_down">Beğenme</string><string name="rating_heart">Kalp</string><string name="rating_star_1">1 yıldız</string><string name="rating_star_2">2 yıldız</string><string name="rating_star_3">3 yıldız</string><string name="rating_star_4">4 yıldız</string><string name="rating_star_5">5 yıldız</string><string name="rating_percentage">Puan (%)</string><string name="rating_set_percentage">Uygula</string>
 <string name="bottom_nav_info_text">Bilgi</string><string name="bottom_nav_test_text">Testler</string><string name="test_suite_nav_text">Test paketleri</string><string name="notification_message">Medya denetleyici testi çalışıyor</string>
 <string-array name="audio_focus_types"><item>Tam ses odağı</item><item>Geçici ses odağı</item><item>Diğer sesleri kısarak geçici odak</item></string-array><string-array name="repeat_modes"><item>Kapalı</item><item>Tek parça</item><item>Grup</item><item>Tümü</item></string-array><string-array name="shuffle_modes"><item>Kapalı</item><item>Grup</item><item>Tümü</item></string-array>
+    <string name="screen_help_prepare">Medya kimliği, URI veya arama sorgusu seçin. Hazırla içeriği başlatmadan yükler; Oynat hemen başlatır.</string>
+    <string name="screen_help_audio_focus">Ses odağı, bu medya uygulamasının diğer uygulamaların sesleriyle nasıl etkileşeceğini kontrol eder.</string>
+    <string name="screen_help_search">Uygulamanın medya kataloğunda arama yapın. Eşleşen öğeler aşağıdaki listede görünür.</string>
+    <string name="screen_help_tests">Her test bir medya özelliğini kontrol eder. Testi çalıştırın ve ayrıntıları sonuç alanında inceleyin.</string>
+    <string name="screen_help_suites">Birden fazla testi birlikte çalıştırın. Çalıştırma sayısını seçin, gerekli girdileri ayarlayın ve sonuçları aşağıdan inceleyin.</string>
 </resources>
