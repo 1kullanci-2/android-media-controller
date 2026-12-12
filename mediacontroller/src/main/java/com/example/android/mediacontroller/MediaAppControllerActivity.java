@@ -233,6 +233,19 @@ public class MediaAppControllerActivity extends AppCompatActivity {
                 return pages.length;
             }
 
+            @Nullable
+            @Override
+            public CharSequence getPageTitle(int position) {
+                switch (position) {
+                    case 0: return getString(R.string.page_advanced);
+                    case 1: return getString(R.string.page_now_playing);
+                    case 2: return getString(R.string.page_custom_actions);
+                    case 3: return getString(R.string.page_library);
+                    case 4: return getString(R.string.page_search);
+                    default: return "";
+                }
+            }
+
             @Override
             public boolean isViewFromObject(@NonNull View view, @NonNull Object object) {
                 return view == object;
@@ -501,10 +514,20 @@ public class MediaAppControllerActivity extends AppCompatActivity {
         for (final Action action : mediaActions) {
             final View button = findViewById(action.getId());
             button.setOnClickListener(view -> {
-                if (mController != null) {
-                    String id = binding.preparePlayPage.uriIdQuery.getText().toString();
-                    action.getMediaControllerAction().run(mController, id, null);
+                if (mController == null) {
+                    Toast.makeText(this, R.string.media_controller_not_ready, Toast.LENGTH_SHORT).show();
+                    return;
                 }
+                PlaybackStateCompat state = mController.getPlaybackState();
+                if (state == null || !actionSupported(state.getActions(), actionForView(action.getId()))) {
+                    CharSequence label = button.getContentDescription();
+                    Toast.makeText(this,
+                            getString(R.string.unsupported_action_message, label),
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                String id = binding.preparePlayPage.uriIdQuery.getText().toString();
+                action.getMediaControllerAction().run(mController, id, null);
             });
             mActionButtonMap.put(action.getId(), (ImageButton) button);
         }
@@ -612,31 +635,31 @@ public class MediaAppControllerActivity extends AppCompatActivity {
     private String playbackStateToName(final int playbackState) {
         switch (playbackState) {
             case PlaybackStateCompat.STATE_NONE:
-                return "STATE_NONE";
+                return getString(R.string.state_none);
             case PlaybackStateCompat.STATE_STOPPED:
-                return "STATE_STOPPED";
+                return getString(R.string.state_stopped);
             case PlaybackStateCompat.STATE_PAUSED:
-                return "STATE_PAUSED";
+                return getString(R.string.state_paused);
             case PlaybackStateCompat.STATE_PLAYING:
-                return "STATE_PLAYING";
+                return getString(R.string.state_playing);
             case PlaybackStateCompat.STATE_FAST_FORWARDING:
-                return "STATE_FAST_FORWARDING";
+                return getString(R.string.state_fast_forwarding);
             case PlaybackStateCompat.STATE_REWINDING:
-                return "STATE_REWINDING";
+                return getString(R.string.state_rewinding);
             case PlaybackStateCompat.STATE_BUFFERING:
-                return "STATE_BUFFERING";
+                return getString(R.string.state_buffering);
             case PlaybackStateCompat.STATE_ERROR:
-                return "STATE_ERROR";
+                return getString(R.string.state_error);
             case PlaybackStateCompat.STATE_CONNECTING:
-                return "STATE_CONNECTING";
+                return getString(R.string.state_connecting);
             case PlaybackStateCompat.STATE_SKIPPING_TO_PREVIOUS:
-                return "STATE_SKIPPING_TO_PREVIOUS";
+                return getString(R.string.state_skipping_previous);
             case PlaybackStateCompat.STATE_SKIPPING_TO_NEXT:
-                return "STATE_SKIPPING_TO_NEXT";
+                return getString(R.string.state_skipping_next);
             case PlaybackStateCompat.STATE_SKIPPING_TO_QUEUE_ITEM:
-                return "STATE_SKIPPING_TO_QUEUE_ITEM";
+                return getString(R.string.state_skipping_item);
             default:
-                return "!Unknown State!";
+                return getString(R.string.state_unknown);
         }
     }
 
@@ -797,11 +820,13 @@ public class MediaAppControllerActivity extends AppCompatActivity {
             final long action = mActionViewIdMap.valueAt(i);
 
             final ImageButton button = mActionButtonMap.get(viewId);
-            if (actionSupported(actions, action)) {
-                button.setBackground(null);
-            } else {
-                button.setBackgroundResource(R.drawable.bg_unsupported_action);
-            }
+            boolean supported = actionSupported(actions, action);
+            button.setBackground(null);
+            button.setAlpha(supported ? 1.0f : 0.35f);
+            button.setEnabled(true);
+            button.setContentDescription(getString(
+                    supported ? R.string.supported_control : R.string.unsupported_control,
+                    getControlName(viewId)));
         }
 
         mShuffleToggle.updateView(
@@ -814,9 +839,20 @@ public class MediaAppControllerActivity extends AppCompatActivity {
         );
     }
 
+    private String getControlName(int viewId) {
+        View view = findViewById(viewId);
+        CharSequence description = view == null ? null : view.getContentDescription();
+        return description == null ? getString(R.string.media_control) : description.toString();
+    }
+
     private boolean actionSupported(@PlaybackStateCompat.Actions long actions,
                                     @PlaybackStateCompat.Actions long checkAction) {
         return ((actions & checkAction) != 0);
+    }
+
+    private long actionForView(int viewId) {
+        Long action = mActionViewIdMap.get(viewId);
+        return action == null ? 0L : action;
     }
 
     /**
@@ -1041,10 +1077,15 @@ public class MediaAppControllerActivity extends AppCompatActivity {
         void updateView(boolean supported, int mode) {
             if (supported) {
                 container.setBackground(null);
+                container.setAlpha(1.0f);
+                container.setOnClickListener(null);
                 spinner.setVisibility(View.VISIBLE);
                 spinner.setSelection(modes.indexOf(mode));
             } else {
-                container.setBackgroundResource(R.drawable.bg_unsupported_action);
+                container.setBackground(null);
+                container.setAlpha(0.35f);
+                container.setOnClickListener(v -> Toast.makeText(
+                        context, R.string.unsupported_mode_message, Toast.LENGTH_SHORT).show());
                 spinner.setVisibility(View.GONE);
             }
             final int tint = enabled(mode) ? R.color.colorPrimary : R.color.colorInactive;

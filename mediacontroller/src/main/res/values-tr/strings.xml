@@ -18,4 +18,30 @@
     <string name="screen_help_suites">Birden fazla testi birlikte çalıştırın. Çalıştırma sayısını seçin, gerekli girdileri ayarlayın ve sonuçları aşağıdan inceleyin.</string>
     <string name="app_status_active">Şu an çalıyor</string>
     <string name="app_status_library">Kitaplığı açık</string>
+
+    <string name="page_advanced">Gelişmiş</string>
+    <string name="page_now_playing">Şimdi Çalıyor</string>
+    <string name="page_custom_actions">Uygulama İşlemleri</string>
+    <string name="page_library">Kitaplık</string>
+    <string name="page_search">Arama</string>
+    <string name="media_controller_not_ready">Medya bağlantısı henüz hazır değil.</string>
+    <string name="unsupported_action_message">%1$s bu uygulama tarafından desteklenmiyor.</string>
+    <string name="unsupported_mode_message">Bu mod medya uygulaması tarafından desteklenmiyor.</string>
+    <string name="supported_control">%1$s — destekleniyor</string>
+    <string name="unsupported_control">%1$s — desteklenmiyor</string>
+    <string name="media_control">Medya denetimi</string>
+    <string name="state_none">Oynatma yok</string>
+    <string name="state_stopped">Durduruldu</string>
+    <string name="state_paused">Duraklatıldı</string>
+    <string name="state_playing">Oynatılıyor</string>
+    <string name="state_fast_forwarding">İleri sarılıyor</string>
+    <string name="state_rewinding">Geri sarılıyor</string>
+    <string name="state_buffering">Yükleniyor</string>
+    <string name="state_error">Oynatma hatası</string>
+    <string name="state_connecting">Bağlanıyor</string>
+    <string name="state_skipping_previous">Önceki parçaya geçiliyor</string>
+    <string name="state_skipping_next">Sonraki parçaya geçiliyor</string>
+    <string name="state_skipping_item">Parça değiştiriliyor</string>
+    <string name="state_unknown">Bilinmeyen durum</string>
+
 </resources>
