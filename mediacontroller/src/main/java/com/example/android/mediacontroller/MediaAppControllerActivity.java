@@ -1138,12 +1138,21 @@ public class MediaAppControllerActivity extends AppCompatActivity {
             mBrowserSupplier = browserSupplier;
         }
 
+        private boolean mLoadError;
+
         MediaBrowserCompat.SubscriptionCallback callback =
                 new MediaBrowserCompat.SubscriptionCallback() {
                     @Override
                     public void onChildrenLoaded(@NonNull String parentId,
                                                  @NonNull List<MediaItem> children) {
+                        mLoadError = false;
                         updateItemsEmptyIfNull(children);
+                    }
+
+                    @Override
+                    public void onError(@NonNull String parentId) {
+                        mLoadError = true;
+                        updateItems(null);
                     }
                 };
 
@@ -1164,6 +1173,14 @@ public class MediaAppControllerActivity extends AppCompatActivity {
                 holder.icon.setVisibility(View.GONE);
                 holder.itemView.setOnClickListener((v) -> {
                 });
+                return;
+            }
+            if (mLoadError) {
+                holder.name.setText("Liste yüklenemedi. Yeniden denemek için dokunun.");
+                holder.name.setVisibility(View.VISIBLE);
+                holder.description.setVisibility(View.GONE);
+                holder.icon.setVisibility(View.GONE);
+                holder.itemView.setOnClickListener((v) -> subscribe());
                 return;
             }
             if (mItems == null) {
@@ -1298,14 +1315,25 @@ public class MediaAppControllerActivity extends AppCompatActivity {
 
         protected void subscribe() {
             if (mNodes.size() > 0) {
-                mBrowserSupplier.get().subscribe(mNodes.peek(), callback);
+                MediaBrowserCompat browser = mBrowserSupplier.get();
+                if (browser != null && browser.isConnected()) {
+                    mLoadError = false;
+                    browser.subscribe(mNodes.peek(), callback);
+                } else {
+                    mLoadError = true;
+                    updateItems(null);
+                }
             }
         }
 
         protected void unsubscribe() {
             if (mNodes.size() > 0) {
-                mBrowserSupplier.get().unsubscribe(mNodes.peek(), callback);
+                MediaBrowserCompat browser = mBrowserSupplier.get();
+                if (browser != null && browser.isConnected()) {
+                    browser.unsubscribe(mNodes.peek(), callback);
+                }
             }
+            mLoadError = false;
             updateItems(null);
         }
 
@@ -1320,6 +1348,7 @@ public class MediaAppControllerActivity extends AppCompatActivity {
         void setRoot(String root) {
             unsubscribe();
             mNodes.clear();
+            mLoadError = false;
             if (root != null) {
                 mNodes.push(root);
                 subscribe();
