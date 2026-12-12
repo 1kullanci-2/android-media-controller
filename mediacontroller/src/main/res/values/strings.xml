@@ -173,4 +173,9 @@
         <item>Group</item>
         <item>All</item>
     </string-array>
+    <string name="screen_help_prepare">Choose a media ID, URI, or search query. Prepare loads the item without starting playback; Play starts it immediately.</string>
+    <string name="screen_help_audio_focus">Audio focus controls how this media app interacts with sound from other apps.</string>
+    <string name="screen_help_search">Search the app's media catalogue. Matching items appear in the list below.</string>
+    <string name="screen_help_tests">Each test checks one media feature. Run a test and review its details in the results area.</string>
+    <string name="screen_help_suites">Run several tests together. Choose the number of runs, configure required inputs, and review the results below.</string>
 </resources>
