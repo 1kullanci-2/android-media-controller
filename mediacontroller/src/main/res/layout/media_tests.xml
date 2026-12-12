@@ -26,7 +26,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/tests_options_header"
+        android:paddingStart="@dimen/margin_small"
+        android:paddingTop="@dimen/margin_small"
         style="@style/Header"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/margin_small"
+        android:paddingEnd="@dimen/margin_small"
+        android:text="Her test, seçili medya uygulamasının ilgili özelliğini kontrol eder. Bir testi seçip çalıştırın; ayrıntıları sonuçlarda görün."
+        android:textSize="13sp"
+        android:textColor="@color/text_light"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/test_options_list"
@@ -45,6 +56,7 @@
         android:layout_margin="@dimen/margin_small"
         android:ems="10"
         android:hint="@string/tests_query_hint"
+        android:contentDescription="Arama, medya kimliği veya URI gerektiren testler için giriş alanı"
         android:inputType="textPersonName" />
 
     <TextView
