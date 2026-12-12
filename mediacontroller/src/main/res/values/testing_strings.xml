@@ -76,7 +76,7 @@
     <string name="logs_parsable">Parsable</string>
     <string name="logs_activate_formatted">Formatted logs activated.</string>
     <string name="logs_activate_parsable">Parsable logs activated.</string>
-    <string name="logs_controller_info_formatted">&lt;%s&gt;\n%s</string>
+    <string name="logs_controller_info_formatted">&lt;%1$s&gt;\n%2$s</string>
     <string name="logs_controller_info_parsable">&lt;%1$s&gt;,%2$s</string>
     <string name="logs_trigger_title">Refresh Controller Info</string>
     <string name="logs_triggered">Updating current controller info.</string>
