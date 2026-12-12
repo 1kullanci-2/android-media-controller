@@ -178,4 +178,6 @@
     <string name="screen_help_search">Search the media catalogue. Matching items appear in the list below.</string>
     <string name="screen_help_tests">Each test checks one media feature. Run a test and review its details in the results area.</string>
     <string name="screen_help_suites">Run several tests together. Choose the number of runs, configure required inputs, and review the results below.</string>
+    <string name="app_status_active">Playing now</string>
+    <string name="app_status_library">Library available</string>
 </resources>
