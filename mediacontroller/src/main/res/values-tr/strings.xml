@@ -16,4 +16,6 @@
     <string name="screen_help_search">Uygulamanın medya kataloğunda arama yapın. Eşleşen öğeler aşağıdaki listede görünür.</string>
     <string name="screen_help_tests">Her test bir medya özelliğini kontrol eder. Testi çalıştırın ve ayrıntıları sonuç alanında inceleyin.</string>
     <string name="screen_help_suites">Birden fazla testi birlikte çalıştırın. Çalıştırma sayısını seçin, gerekli girdileri ayarlayın ve sonuçları aşağıdan inceleyin.</string>
+    <string name="app_status_active">Şu an çalıyor</string>
+    <string name="app_status_library">Kitaplığı açık</string>
 </resources>
