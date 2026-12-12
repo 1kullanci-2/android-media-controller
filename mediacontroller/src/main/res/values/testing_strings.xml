@@ -77,7 +77,7 @@
     <string name="logs_activate_formatted">Formatted logs activated.</string>
     <string name="logs_activate_parsable">Parsable logs activated.</string>
     <string name="logs_controller_info_formatted">&lt;%s&gt;\n%s</string>
-    <string name="logs_controller_info_parsable">&lt;%s&gt;,%s</string>
+    <string name="logs_controller_info_parsable">&lt;%1$s&gt;,%2$s</string>
     <string name="logs_trigger_title">Refresh Controller Info</string>
     <string name="logs_triggered">Updating current controller info.</string>
 
@@ -152,7 +152,7 @@
     <string name="media_artwork_test_logs_title">MediaArtwork</string>
 
     <!-- Test States -->
-    <string name="test_starting">Starting test with state %s and metadata %s</string>
+    <string name="test_starting">Starting test with state %1$s and metadata %2$s</string>
     <string name="test_success">Success!</string>
     <string name="test_interrupted">Interrupted: Ending</string>
     <string name="test_fail_timeout">Failed: Test timed out</string>
@@ -161,7 +161,7 @@
     <string name="test_warn_state_null">Warning: Playback State is null</string>
     <string name="test_warn_action_unsupported">Warning: %s is not supported</string>
     <string name="test_warn_action_none">Warning: No actions supported</string>
-    <string name="test_warn_state_diff">Warning: Step did not end with the same state, %s, in which the Test began, %s</string>
+    <string name="test_warn_state_diff">Warning: Step did not end with the same state, %1$s, in which the Test began, %2$s</string>
     <string name="test_warn_not_state_error">Warning: This test requires playback state to be in STATE_ERROR</string>
     <string name="test_warn_icon_null">Warning: Custom action icon resource not found %s</string>
 
@@ -181,7 +181,7 @@
     <string name="test_running_position">Running: Incorrect position %d</string>
     <string name="test_metadata_updated">Running: Metadata updated</string>
     <string name="test_metadata_changed">Running: Metadata changed</string>
-    <string name="test_compare_metadata">Comparing original metadata %s to current metadata %s</string>
+    <string name="test_compare_metadata">Comparing original metadata %1$s to current metadata %2$s</string>
     <string name="test_empty_custom_actions">Application does not have any custom actions</string>
     <string name="test_preferences_found">Activity matching preference filter found</string>
     <string name="test_preferences_multiple">Multiple activities matching preference filter found</string>
