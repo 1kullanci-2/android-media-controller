@@ -376,7 +376,7 @@ class MediaAppTestingActivity : AppCompatActivity() {
                         dialog.title.text = getString(R.string.configure_dialog_title, testSuite.testSuiteName)
                         dialog.subtitle.text = testSuite.testSuiteDescription
                         dialog.testToConfigureList.layoutManager = LinearLayoutManager(this@MediaAppTestingActivity)
-                        dialog.testToConfigureList.layoutParams.height = getScreenHeightPx(this@MediaAppTestingActivity) / 2
+                        dialog.testToConfigureList.layoutParams.height = (getScreenHeightPx(this@MediaAppTestingActivity) * 0.82f).toInt()
                         dialog.testToConfigureList.setHasFixedSize(true)
                         dialog.testToConfigureList.adapter = configAdapter
 
@@ -740,7 +740,7 @@ class MediaAppTestingActivity : AppCompatActivity() {
                     } else {
                         findViewById<TextView>(R.id.failing_logs_header).visibility = View.GONE
                     }
-                    findViewById<ScrollView>(R.id.results_scroll_view).layoutParams.height = (getScreenHeightPx(context) / 2).toInt()
+                    findViewById<ScrollView>(R.id.results_scroll_view).layoutParams.height = (getScreenHeightPx(context) * 0.82f).toInt()
                     findViewById<Button>(R.id.close_results_button).setOnClickListener(View.OnClickListener { dismiss() })
                 }.show()
             }
