@@ -33,7 +33,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Bir medya kimliği, URI veya arama sorgusu seçin. Hazırla içeriği başlatmadan yükler; Oynat doğrudan oynatır."
+        android:text="@string/screen_help_prepare"
         android:textSize="13sp"
         android:textColor="@color/text_light"
         android:paddingBottom="8dp" />
@@ -102,7 +102,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Ses odağı, medya uygulamasının diğer seslerle nasıl etkileşeceğini sınar."
+        android:text="@string/screen_help_audio_focus"
         android:textSize="13sp"
         android:textColor="@color/text_light" />
 
