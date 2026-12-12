@@ -33,7 +33,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Uygulamanın medya kataloğunda arama yapın. Sonuçlar aşağıdaki listede görünür."
+        android:text="@string/screen_help_search"
         android:textSize="13sp"
         android:textColor="@color/text_light"
         android:paddingBottom="8dp" />
