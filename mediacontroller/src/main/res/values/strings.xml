@@ -43,7 +43,7 @@
     <string name="reconnect">Reconnect</string>
     <string name="package_name_hint">Media app package name</string>
     <string name="class_name_hint">Class name of MediaBrowserService</string>
-    <string name="connection_failed_hint_reject">MediaBrowser connection failed for %s\n\nService [%s] refused to connect</string>
+    <string name="connection_failed_hint_reject">MediaBrowser connection failed for %1$s\n\nService [%2$s] refused to connect</string>
     <string name="connection_failed_hint_setup">MediaBrowser connection failed for %s\n\nPlease ensure you have exactly one (1) MediaBrowserService and that you are setting the session token with MediaBrowserService.setSessionToken() in MediaBrowserService.onCreate()</string>
     <string name="connection_failed_msg">MediaBrowser connection failed for %s</string>
     <string name="connection_lost_msg">MediaBrowser connection lost for %s</string>
