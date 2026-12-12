@@ -30,6 +30,14 @@
         android:layout_height="wrap_content"
         android:visibility="gone" />
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Bir medya kimliği, URI veya arama sorgusu seçin. Hazırla içeriği başlatmadan yükler; Oynat doğrudan oynatır."
+        android:textSize="13sp"
+        android:textColor="@color/text_light"
+        android:paddingBottom="8dp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -46,6 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/activity_vertical_margin"
             android:hint="@string/id_hint"
+            android:contentDescription="Seçtiğiniz giriş türüne göre medya kimliği, URI veya arama sorgusu girin"
             android:inputType="textUri"
             android:text="@string/default_uri" />
 
@@ -89,6 +98,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/audio_focus_title" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ses odağı, medya uygulamasının diğer seslerle nasıl etkileşeceğini sınar."
+        android:textSize="13sp"
+        android:textColor="@color/text_light" />
 
     <LinearLayout
         android:layout_width="match_parent"
