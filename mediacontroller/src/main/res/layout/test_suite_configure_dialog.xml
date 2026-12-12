@@ -17,7 +17,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:id="@+id/test_suite_configure_dialog"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/margin_small"
     android:orientation="vertical">
 
     <TextView
@@ -45,7 +46,8 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/test_to_configure_list"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:fillViewport="true"
         android:background="@color/background_grey" />
 
@@ -56,8 +58,8 @@
 
         <Button
             android:id="@+id/reset_results_button"
-            android:layout_width="match_parent"
-            android:background="@color/colorPrimary"
+            android:layout_width="0dp"
+            android:backgroundTint="@color/colorPrimary"
             android:textColor="@color/background_white"
             android:layout_height="match_parent"
             android:text="@string/reset_button_text"
@@ -66,8 +68,8 @@
 
         <Button
             android:id="@+id/done_button"
-            android:layout_width="match_parent"
-            android:background="@color/colorPrimary"
+            android:layout_width="0dp"
+            android:backgroundTint="@color/colorPrimary"
             android:textColor="@color/background_white"
             android:layout_height="match_parent"
             android:text="@string/done_configure_button"
