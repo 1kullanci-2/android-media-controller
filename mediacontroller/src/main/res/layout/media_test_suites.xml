@@ -34,7 +34,7 @@
         android:layout_height="wrap_content"
         android:paddingStart="@dimen/margin_small"
         android:paddingEnd="@dimen/margin_small"
-        android:text="Birden fazla testi art arda çalıştırın. Çalıştırma sayısını belirleyin; testleri yapılandırıp sonuçları aşağıdan inceleyin."
+        android:text="@string/screen_help_suites"
         android:textSize="13sp"
         android:textColor="@color/text_light"/>
 
