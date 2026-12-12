@@ -298,7 +298,7 @@ class MediaAppTestingActivity : AppCompatActivity() {
         binding.mediaControllerInfoPage.connectionErrorText.visibility = View.VISIBLE
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.testing, menu)
         return true
     }
