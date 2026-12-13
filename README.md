@@ -1,3 +1,73 @@
+# Türkçe sürüm hakkında
+
+Bu depo, Android uygulamalarının medya oturumlarını ve MediaBrowserService kitaplıklarını başka bir uygulama üzerinden denemek için kullanılan **Google Media Controller Test** uygulamasının Türkçe arayüz ve Material 3 uyarlamalarını içerir. Medya uygulamalarının sunduğu oynatma kontrollerini, medya bilgilerini ve kitaplık gezinmesini test etmeye yardımcı olur.
+
+## Kaynak proje
+
+Bu çalışma, Google tarafından yayımlanan [googlesamples/android-media-controller](https://github.com/googlesamples/android-media-controller) deposundan fork edilmiştir. Özgün uygulamanın ve temel kodun telif hakkı Google'a aittir.
+
+## Bu fork'un amacı
+
+- Arayüzü Türkçe ve teknik bilgisi az kullanıcılar için daha anlaşılır hâle getirmek.
+- Material 3 görünümüne doğru ilerlemek.
+- [VIVI Music](https://github.com/search?q=VIVI+Music&type=repositories) gibi medya uygulamalarının dışarıya açtığı MediaSession kontrollerini ve MediaBrowser kitaplığını denemek.
+- Özgün projenin medya test yeteneklerini korurken kullanım yönlendirmelerini iyileştirmek.
+
+## Bu fork'ta yapılan değişiklikler
+
+### Eklenenler
+
+- Uygulama kartlarında durum etiketleri: “Şu an çalıyor” ve “Kitaplığı açık”.
+- Uygulama kartına dokunarak medya denetim ekranını açma; test işlemini ayrı tutma.
+- Medya denetimi sayfaları için Türkçe adlandırılmış sekmeler.
+- Medya oynatma durumları ve desteklenmeyen kontroller için daha anlaşılır Türkçe açıklamalar.
+- Hazırlama/çalma, arama, ses odağı ve test ekranlarına kısa kullanım yönlendirmeleri.
+- Android Debug APK derlemesi için GitHub Actions iş akışı ve son başarılı ana dal derlemesi için sabit adlı Release APK çıktısı.
+
+### Değiştirilenler
+
+- Uygulama arayüzü ve test açıklamalarının Türkçeleştirilmesi.
+- Material 3 teması, renkleri ve Material bileşenlerinin güncellenmesi.
+- Test yapılandırma ve sonuç pencerelerinin daha okunabilir olacak şekilde düzenlenmesi.
+- Uygulama listesi kartlarının seçim ve durum gösterimi davranışının iyileştirilmesi.
+- Bildirim erişimi uyarısındaki eylem metninin “İzin ver” olarak açıklığa kavuşturulması.
+
+### Düzeltilenler
+
+- Kitaplık gezinmesinde yükleme hatasının boş liste gibi görünmesi; hata mesajı ve yeniden deneme davranışı eklendi.
+- Android metin kaynaklarındaki biçimlendirme yer tutucusu hataları.
+- Kotlin derleyici ve AndroidX bağımlılıkları arasındaki sürüm uyumsuzluğu.
+- AppCompat menü geri çağrısı imza uyumsuzluğu.
+- Test ekranlarındaki bazı metin kaynakları ve iletişim kutusu yerleşimi sorunları.
+
+### Bilinenler ve sınırlamalar
+
+- Bu depo bir müzik çalar değildir; seçilen medya uygulamasının MediaSession ve MediaBrowserService üzerinden sunduğu işlevleri test eder. Gösterilebilen kontroller ve kitaplık içeriği hedef uygulamanın desteğine bağlıdır.
+- Arayüz ve Material 3 uyarlaması devam eden bir çalışmadır; tüm ekranların tamamen yeniden tasarlandığı iddia edilmemektedir.
+- Yayınlanan APK şu anda Android'in varsayılan debug imzasıyla oluşturulur. GitHub Actions çalıştırıcıları arasında bu imza anahtarı kalıcı olarak paylaşılmadığından, farklı derlemeler aynı imzayı taşımayabilir. Böyle bir durumda yeni APK mevcut kurulumun üzerine güncelleme olarak yüklenmeyebilir; eski uygulamayı kaldırıp yenisini kurmak gerekebilir. Kalıcı güncelleme desteği için güvenli bir release imzalama anahtarı yapılandırılmalıdır.
+
+## Korunan özellikler
+
+Özgün projenin temel medya test işlevleri korunmuştur:
+
+- MediaBrowserService sunan uygulamaları bulma ve bağlanma.
+- Arama metni, medya kimliği, URI veya parametresiz şekilde prepare/play çağrıları gönderme.
+- MediaSession oynatma durumunu ve medya üst verilerini izleme.
+- Önceki/sonraki, oynat/duraklat, durdurma, sarma ve diğer desteklenen taşıma kontrollerini deneme.
+- Uygulamanın sunduğu özel medya kontrollerini görüntüleme.
+- Kitaplık ağacında gezinme ve medya arama.
+- Ses odağı davranışını ve medya uygulamalarının test senaryolarını deneme.
+
+## Lisans ve atıf
+
+Bu proje, özgün Google projesinden türetilmiştir ve **Apache License 2.0** koşullarına tabidir. Özgün telif bildirimleri ve dosyalardaki lisans başlıkları korunmuştur. Bu fork'ta değişiklikler yapılmıştır; Google tarafından yayımlanmış veya desteklenen resmî bir Google ürünü değildir. Google adı yalnızca kaynak projeye atıf amacıyla kullanılır.
+
+## APK'yı indir
+
+[**En son APK'yı indir**](https://github.com/1kullanci-2/android-media-controller/releases/latest/download/media-controller-test.apk)
+
+---
+
 Media Controller Test
 =====================
 Create a simple MediaController that connects to a MediaBrowserService

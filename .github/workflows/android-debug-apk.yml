@@ -2,11 +2,13 @@ name: Android Debug APK
 
 on:
   push:
+    branches:
+      - master
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: android-debug-apk-${{ github.ref }}
@@ -29,10 +31,44 @@ jobs:
       - name: Build debug APK
         run: ./gradlew --no-daemon assembleDebug
 
-      - name: Upload debug APK
+      - name: Prepare stable APK filename
+        shell: bash
+        run: |
+          APK_FILE="$(find . -path '*/build/outputs/apk/debug/*.apk' -type f -print -quit)"
+          if [ -z "$APK_FILE" ]; then
+            echo "Debug APK was not produced."
+            exit 1
+          fi
+          cp "$APK_FILE" media-controller-test.apk
+
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: android-debug-apk
-          path: '**/build/outputs/apk/debug/*.apk'
+          path: media-controller-test.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish or update latest GitHub Release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          git tag -f latest "$GITHUB_SHA"
+          git push origin refs/tags/latest --force
+
+          if gh release view latest --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload latest media-controller-test.apk --clobber --repo "$GH_REPO"
+            gh release edit latest \
+              --title "Latest Android APK" \
+              --notes "Automatically built from the latest successful master workflow run. This is a debug-signed APK; signing-key continuity between GitHub-hosted runs is not guaranteed." \
+              --latest \
+              --repo "$GH_REPO"
+          else
+            gh release create latest media-controller-test.apk \
+              --title "Latest Android APK" \
+              --notes "Automatically built from the latest successful master workflow run. This is a debug-signed APK; signing-key continuity between GitHub-hosted runs is not guaranteed." \
+              --latest \
+              --repo "$GH_REPO"
+          fi
